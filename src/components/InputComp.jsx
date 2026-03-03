@@ -5,17 +5,19 @@ const InputComp = ({
   type = "text",
   placeholder = "",
   className = "",
-  bgColor = "bg-gray-500",
+  bgColor = "bg-gray-100",
   textColor = "text-black",
+  lableClassName = "",
+  inputClassName="",
   ...props
 }) => {
   return (
-    <div className="w-full p-2 bg-green-300">
-      {label && <label className="">{label}</label>}
+    <div className={` ${className}`}>
+      {label && <label className={`${lableClassName}`}>{label}</label>}
       <input
         type={type}
         placeholder={placeholder}
-        className={`${bgColor} ${textColor} ${className} px-4 py-1 rounded-md`}
+        className={`${bgColor} ${textColor} ${inputClassName} w-full px-4 py-1.5 text-lg rounded-md bg-gray-200   focus:outline-none focus:ring-1 focus:ring-black focus:border-transparent transition ease-linear `}
         {...props}
       />
     </div>

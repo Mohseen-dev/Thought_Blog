@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import dbService from "../appwrite_backend/database";
-import {PostCard} from '../components/indexComponents'
+import {PostCard,Container} from '../components/indexComponents'
 
 const AllPosts = () => {
   const [posts, setPosts] = useState();
@@ -25,16 +25,18 @@ const AllPosts = () => {
   }, [userId]);
 
   return posts && posts.length >0 ?(
-    <div className="w-full">
-      <div className="flex flex-wrap">
+    <Container>
+    <div className="post-Container w-[80%] mx-auto py-8 bg-green-300">
+      <div className="flex flex-col flex-wrap gap-2">
         {posts && posts.map((UserPost)=>(
-          <div key={UserPost.$id}>
+          <div key={UserPost.$id} className="bg-amber-300 w-[70%] mx-auto">
             <PostCard post={UserPost}/>
           </div>
         ))}
       </div>
 
     </div>
+    </Container>
   ):(<div>No Posts</div>)
 };
 

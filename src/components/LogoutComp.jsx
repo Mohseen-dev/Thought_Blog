@@ -16,7 +16,7 @@ const LogoutComp = () => {
   };
   return (
     <button
-      className="px-5 py-2 bg-orange-500 cursor-pointer hover:bg-amber-700"
+      className="px-6 py-2 text-[14px] text-center bg-black font-semibold text-white rounded-full border-2 border-transparent hover:bg-white hover:text-black hover:border-black transition ease-linear "
       onClick={LogoutHandler}
     >
       Logout

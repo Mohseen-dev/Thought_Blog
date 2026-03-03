@@ -12,7 +12,7 @@ export class appWriteDatabaseService {
     this.database = new Databases(this.client);
   }
 
-  async createPost({ title, slug, content, status, blogImage, userId }) {
+  async createPost({ title, slug, content, status, blogImage, userId,author }) {
     try {
       return await this.database.createDocument({
         databaseId: devEnv.appWrite_dbId,
@@ -25,6 +25,7 @@ export class appWriteDatabaseService {
           status: status,
           blogImage: blogImage,
           userId: userId,
+          author:author,
         },
       });
     } catch (error) {

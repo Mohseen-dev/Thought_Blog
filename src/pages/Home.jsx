@@ -17,16 +17,18 @@ const Home = () => {
   }, []);
   
   return posts?(
-    <div className="w-full">
-      <div className="flex flex-wrap">
+    <Container>
+    <div className="post-Container w-[80%] mx-auto py-8 bg-green-300">
+      <div className="flex flex-col flex-wrap gap-2">
         {posts && posts.map((UserPost)=>(
-          <div key={UserPost.$id}>
+          <div key={UserPost.$id} className="bg-amber-300 w-[70%] mx-auto">
             <PostCard post={UserPost}/>
           </div>
         ))}
       </div>
 
     </div>
+    </Container>
   ):(<div>No Posts</div>)
 };
 

@@ -15,12 +15,12 @@ const PostForm = ({ post }) => {
   // console.log("post form me aayi post details", post);
   const navigate = useNavigate();
   const userData = useSelector((state) => state.auth.userData);
-  // console.log(
-  //   "postform mein try two fetch userdata from state :: userDarta ::",
-  //   userData,
-  // );
+  console.log(
+    "postform mein try two fetch userdata from state :: userDarta ::",
+    userData,
+  );
 
-  const { register, handleSubmit, watch, setValue, getValues, control,reset } =
+  const { register, handleSubmit, watch, setValue, getValues, control, reset } =
     useForm({
       defaultValues: {
         title: post?.title || "",
@@ -78,8 +78,9 @@ const PostForm = ({ post }) => {
           ...data,
           blogImage: blogImage ? blogImage.$id : undefined,
           userId: userData.$id,
+          author:userData.name
         });
-        // console.log("new post is here :: ", newPost);
+        console.log("new post is here :: ", newPost);
 
         if (newPost) {
           navigate(`/post/${newPost.$id}`);
@@ -104,9 +105,84 @@ const PostForm = ({ post }) => {
   }, [watch, slugTransform, setValue]);
 
   return (
-    <form onSubmit={handleSubmit(postFormSubmitHandler)}>
-      <div className="w-[60%]">
-        <InputComp
+    <div className="w-[80%] mx-auto bg-red-500">
+      <form  onSubmit={handleSubmit(postFormSubmitHandler)}>
+        <div className="inputContainer flex w-full bg-blue-400  ">
+          <div className="inputDiv flex flex-col w-[60%] bg-amber-600 pb-17">
+            <InputComp
+              label={"Title "}
+              type="text"
+              placeholder="Blog Title"
+              {...register("title", { required: true })}
+              className="flex flex-col gap-2"
+              lableClassName="text-sm font-semibold mt-3"
+            />
+            <InputComp
+              label={"Slug"}
+              type="text"
+              placeholder="slug"
+              {...register("slug", { required: true })}
+              onInput={(e) =>
+                setValue("slug", slugTransform(e.currentTarget.value), {
+                  shouldValidate: true,
+                })
+              }
+              className="flex flex-col gap-2"
+              lableClassName="text-sm font-semibold mt-3"
+              readOnly
+            />
+            <SelectComp
+              options={["active", "private"]}
+              lableClassName="text-sm font-semibold mt-3"
+              label={"Status "}
+              
+
+              placeholder={"Select Status"}
+              {...register("status", { required: true })}
+            />
+          </div>
+          <div className="imageuploadDiv w-[30%] bg-teal-500 m-auto">
+            <InputComp
+          type="file"
+          // label={"Image : "}
+          placeholder="Upload Image"
+          inputClassName="py-20"
+          accept="image/png, image/jpg ,image/jpeg,image/gif"
+          {...register("blogImage", { required: !post })}
+        />
+            
+          </div>
+        </div>
+        <div className="EditorContainer w-full mt-3 bg-fuchsia-800">
+          <RTE
+          
+          label={"Content "}
+          name={"content"}
+          control={control}
+          editorDefaultValue={getValues("content")}
+        />
+
+        </div>
+        <div className="buttonContainer flex bg-amber-700 mt-3 ">
+          <Button type="submit" bgColor={post ? "bg-green-500" : "bg-black"} 
+                className="my-6 text-center mx-auto px-8  rounded-full border-2 border-transparent hover:bg-white hover:text-black hover:border-black ease-out">
+          {post ? "Update" : "Submit"}
+        </Button>
+
+        </div>
+      </form>
+    </div>
+  );
+};
+
+export default PostForm;
+
+{
+  /* <div className="form-contaier">
+        <form onSubmit={handleSubmit(postFormSubmitHandler)}>
+      <div className="">
+        <div className="inputUpperContainer flex  ">
+          <InputComp
           label={"Title : "}
           type="text"
           placeholder="Blog Title"
@@ -124,14 +200,16 @@ const PostForm = ({ post }) => {
           }
           readOnly
         />
-        <RTE
-          label={"Content : "}
-          name={"content"}
-          control={control}
-          editorDefaultValue={getValues("content")}
-        />
+        </div>
+        
       </div>
-      <div className="w-[40%]">
+      <div className="flex">
+        <SelectComp
+          options={["active", "private"]}
+          label={"Stauts : "}
+          placeholder={"Select Status"}
+          {...register("status", { required: true })}
+        />
         <InputComp
           type="file"
           label={"Image : "}
@@ -147,18 +225,24 @@ const PostForm = ({ post }) => {
             />
           </div>
         ) : null}
-        <SelectComp
-          options={["active", "private"]}
-          label={"Stauts : "}
-          placeholder={"Select Status"}
-          {...register("status", { required: true })}
+        
+        
+      </div>
+      <div className="EditorContainer">
+          <RTE
+          label={"Content : "}
+          name={"content"}
+          control={control}
+          editorDefaultValue={getValues("content")}
         />
+        </div>
+    </form>
+
+      </div>
+      <div className="button-container">
         <Button type="submit" bgColor={post ? "bg-green-500" : "bg-blue-500"}>
           {post ? "Update" : "Submit"}
         </Button>
-      </div>
-    </form>
-  );
-};
 
-export default PostForm;
+      </div> */
+}
